@@ -1,0 +1,25 @@
+{
+  "note": "Synthetic multipliers applied to real daily readings.",
+  "days_flagged_in_untouched_data": {
+    "Rolling median": 0.036,
+    "Isolation Forest": 0.0197
+  },
+  "detection_rate_by_multiplier": {
+    "1.5": {
+      "Rolling median": 0.1,
+      "Isolation Forest": 0.05
+    },
+    "2.0": {
+      "Rolling median": 0.6,
+      "Isolation Forest": 0.365
+    },
+    "2.5": {
+      "Rolling median": 0.795,
+      "Isolation Forest": 0.58
+    },
+    "3.0": {
+      "Rolling median": 0.925,
+      "Isolation Forest": 0.75
+    }
+  }
+}

@@ -1,0 +1,720 @@
+{
+  "seasonal": {
+    "features": [
+      "lag_1",
+      "lag_2",
+      "lag_3",
+      "recent_trend",
+      "recent_spread",
+      "last_year_level",
+      "last_year_step"
+    ],
+    "train_rows": 5421,
+    "validation_rows": 1914,
+    "test_rows": 1914,
+    "test_clients": 319,
+    "validation": {
+      "Naive": {
+        "mae": 0.0617,
+        "rmse": 0.1137,
+        "mape": 6.2032,
+        "median_ape": 4.0211,
+        "wape": 6.3773,
+        "r2": 0.4076
+      },
+      "Moving average": {
+        "mae": 0.0898,
+        "rmse": 0.1478,
+        "mape": 9.7412,
+        "median_ape": 6.2308,
+        "wape": 9.8589,
+        "r2": 0.0
+      },
+      "Same month last year": {
+        "mae": 0.3013,
+        "rmse": 4.1539,
+        "mape": 41.8561,
+        "median_ape": 5.2605,
+        "wape": 5.654,
+        "r2": -789.3708
+      },
+      "Linear regression": {
+        "mae": 0.0545,
+        "rmse": 0.1025,
+        "mape": 5.762,
+        "median_ape": 3.3531,
+        "wape": 4.6618,
+        "r2": 0.519
+      },
+      "Random forest": {
+        "mae": 0.0568,
+        "rmse": 0.111,
+        "mape": 5.8386,
+        "median_ape": 3.6045,
+        "wape": 3.8829,
+        "r2": 0.4355
+      },
+      "Gradient boosting": {
+        "mae": 0.0552,
+        "rmse": 0.1059,
+        "mape": 5.6461,
+        "median_ape": 3.5778,
+        "wape": 3.9007,
+        "r2": 0.4866
+      },
+      "XGBoost": {
+        "mae": 0.0562,
+        "rmse": 0.1077,
+        "mape": 5.6505,
+        "median_ape": 3.5845,
+        "wape": 4.1166,
+        "r2": 0.4686
+      }
+    },
+    "test": {
+      "Naive": {
+        "mae": 0.131,
+        "rmse": 2.0272,
+        "mape": 8.6498,
+        "median_ape": 5.3839,
+        "wape": 10.1003,
+        "r2": 0.0027
+      },
+      "Moving average": {
+        "mae": 0.1635,
+        "rmse": 2.0309,
+        "mape": 12.3398,
+        "median_ape": 8.1725,
+        "wape": 16.5663,
+        "r2": -0.0009
+      },
+      "Same month last year": {
+        "mae": 0.1302,
+        "rmse": 1.438,
+        "mape": 10.1191,
+        "median_ape": 5.4802,
+        "wape": 6.3681,
+        "r2": 0.4982
+      },
+      "Linear regression": {
+        "mae": 0.1088,
+        "rmse": 2.0111,
+        "mape": 6.5379,
+        "median_ape": 3.5277,
+        "wape": 6.2013,
+        "r2": 0.0184
+      },
+      "Random forest": {
+        "mae": 0.1068,
+        "rmse": 2.0197,
+        "mape": 6.0792,
+        "median_ape": 3.508,
+        "wape": 4.8188,
+        "r2": 0.01
+      },
+      "Gradient boosting": {
+        "mae": 0.1063,
+        "rmse": 2.0286,
+        "mape": 6.0328,
+        "median_ape": 3.3443,
+        "wape": 4.5397,
+        "r2": 0.0013
+      },
+      "XGBoost": {
+        "mae": 0.1055,
+        "rmse": 2.0185,
+        "mape": 6.0977,
+        "median_ape": 3.3508,
+        "wape": 4.6167,
+        "r2": 0.0112
+      }
+    },
+    "selected": "Linear regression",
+    "interval_80_test_coverage": 0.7618
+  },
+  "recent": {
+    "features": [
+      "lag_1",
+      "lag_2",
+      "lag_3",
+      "recent_trend",
+      "recent_spread"
+    ],
+    "train_rows": 8622,
+    "validation_rows": 1916,
+    "test_rows": 1917,
+    "test_clients": 320,
+    "validation": {
+      "Naive": {
+        "mae": 0.0618,
+        "rmse": 0.1138,
+        "mape": 6.2093,
+        "median_ape": 4.0349,
+        "wape": 6.3774,
+        "r2": 0.4076
+      },
+      "Moving average": {
+        "mae": 0.0899,
+        "rmse": 0.1479,
+        "mape": 9.751,
+        "median_ape": 6.2636,
+        "wape": 9.859,
+        "r2": 0.0
+      },
+      "Linear regression": {
+        "mae": 0.0619,
+        "rmse": 0.1102,
+        "mape": 6.3016,
+        "median_ape": 4.0139,
+        "wape": 6.4466,
+        "r2": 0.4448
+      },
+      "Random forest": {
+        "mae": 0.0674,
+        "rmse": 0.119,
+        "mape": 6.9007,
+        "median_ape": 4.4933,
+        "wape": 6.5181,
+        "r2": 0.3519
+      },
+      "Gradient boosting": {
+        "mae": 0.0626,
+        "rmse": 0.1149,
+        "mape": 6.308,
+        "median_ape": 3.927,
+        "wape": 6.2655,
+        "r2": 0.3963
+      },
+      "XGBoost": {
+        "mae": 0.0635,
+        "rmse": 0.1184,
+        "mape": 6.5568,
+        "median_ape": 3.9381,
+        "wape": 6.2976,
+        "r2": 0.3583
+      }
+    },
+    "test": {
+      "Naive": {
+        "mae": 0.131,
+        "rmse": 2.0256,
+        "mape": 8.6622,
+        "median_ape": 5.3883,
+        "wape": 10.1003,
+        "r2": 0.0027
+      },
+      "Moving average": {
+        "mae": 0.1635,
+        "rmse": 2.0293,
+        "mape": 12.3555,
+        "median_ape": 8.185,
+        "wape": 16.5663,
+        "r2": -0.0009
+      },
+      "Linear regression": {
+        "mae": 0.1305,
+        "rmse": 2.0254,
+        "mape": 8.5355,
+        "median_ape": 5.2737,
+        "wape": 9.7223,
+        "r2": 0.0029
+      },
+      "Random forest": {
+        "mae": 0.1291,
+        "rmse": 2.0259,
+        "mape": 8.394,
+        "median_ape": 5.0098,
+        "wape": 8.9194,
+        "r2": 0.0024
+      },
+      "Gradient boosting": {
+        "mae": 0.1268,
+        "rmse": 2.0259,
+        "mape": 8.2486,
+        "median_ape": 4.6194,
+        "wape": 8.7488,
+        "r2": 0.0024
+      },
+      "XGBoost": {
+        "mae": 0.1291,
+        "rmse": 2.0259,
+        "mape": 8.5076,
+        "median_ape": 4.7213,
+        "wape": 8.9481,
+        "r2": 0.0024
+      }
+    },
+    "selected": "Naive",
+    "interval_80_test_coverage": 0.6896
+  },
+  "calendar_month_ablation_validation": {
+    "Linear regression": {
+      "mae": 0.0529,
+      "rmse": 0.1019,
+      "mape": 5.6261,
+      "median_ape": 3.1896,
+      "wape": 4.0151,
+      "r2": 0.5246
+    },
+    "Random forest": {
+      "mae": 0.0554,
+      "rmse": 0.111,
+      "mape": 5.6701,
+      "median_ape": 3.3757,
+      "wape": 4.2232,
+      "r2": 0.4359
+    },
+    "Gradient boosting": {
+      "mae": 0.0542,
+      "rmse": 0.1062,
+      "mape": 5.5983,
+      "median_ape": 3.491,
+      "wape": 4.275,
+      "r2": 0.483
+    }
+  },
+  "household_transfer": {
+    "months": 34,
+    "first": "2008-02",
+    "last": "2010-11",
+    "scores": {
+      "Naive": {
+        "mae": 125.6058,
+        "rmse": 162.1034,
+        "mape": 21.2939,
+        "median_ape": 12.7901,
+        "wape": 16.2865,
+        "r2": 0.2473
+      },
+      "Moving average": {
+        "mae": 183.5284,
+        "rmse": 210.2484,
+        "mape": 30.1242,
+        "median_ape": 23.3538,
+        "wape": 23.7969,
+        "r2": -0.2661
+      },
+      "Model": {
+        "mae": 99.3495,
+        "rmse": 142.2828,
+        "mape": 17.7482,
+        "median_ape": 8.2215,
+        "wape": 12.882,
+        "r2": 0.4201
+      }
+    },
+    "interval_80_coverage": 0.7353,
+    "forecasts": [
+      {
+        "month": "2008-02",
+        "actual": 822.3,
+        "Model": 959.8,
+        "Naive": 1016.1,
+        "Moving average": 1016.4,
+        "low": 891.2,
+        "high": 1033.7
+      },
+      {
+        "month": "2008-03",
+        "actual": 926.5,
+        "Model": 861.5,
+        "Naive": 879.0,
+        "Moving average": 1058.4,
+        "low": 799.9,
+        "high": 927.8
+      },
+      {
+        "month": "2008-04",
+        "actual": 803.5,
+        "Model": 789.9,
+        "Naive": 896.6,
+        "Moving average": 932.8,
+        "low": 733.4,
+        "high": 850.7
+      },
+      {
+        "month": "2008-05",
+        "actual": 762.1,
+        "Model": 825.8,
+        "Naive": 830.3,
+        "Moving average": 878.6,
+        "low": 766.8,
+        "high": 889.3
+      },
+      {
+        "month": "2008-06",
+        "actual": 715.8,
+        "Model": 683.2,
+        "Naive": 737.5,
+        "Moving average": 812.5,
+        "low": 634.4,
+        "high": 735.8
+      },
+      {
+        "month": "2008-07",
+        "actual": 591.3,
+        "Model": 666.3,
+        "Naive": 739.6,
+        "Moving average": 777.3,
+        "low": 618.7,
+        "high": 717.6
+      },
+      {
+        "month": "2008-08",
+        "actual": 205.7,
+        "Model": 594.9,
+        "Naive": 591.3,
+        "Moving average": 697.7,
+        "low": 527.9,
+        "high": 670.3
+      },
+      {
+        "month": "2008-09",
+        "actual": 711.1,
+        "Model": 222.1,
+        "Naive": 199.1,
+        "Moving average": 495.7,
+        "low": 191.6,
+        "high": 257.4
+      },
+      {
+        "month": "2008-10",
+        "actual": 845.7,
+        "Model": 907.3,
+        "Naive": 734.8,
+        "Moving average": 510.6,
+        "low": 451.0,
+        "high": 1825.1
+      },
+      {
+        "month": "2008-11",
+        "actual": 998.7,
+        "Model": 795.4,
+        "Naive": 818.4,
+        "Moving average": 576.2,
+        "low": 474.1,
+        "high": 1334.7
+      },
+      {
+        "month": "2008-12",
+        "actual": 949.1,
+        "Model": 1123.5,
+        "Naive": 1032.0,
+        "Moving average": 870.9,
+        "low": 757.3,
+        "high": 1666.7
+      },
+      {
+        "month": "2009-01",
+        "actual": 1049.2,
+        "Model": 918.6,
+        "Naive": 949.1,
+        "Moving average": 942.3,
+        "low": 731.6,
+        "high": 1153.4
+      },
+      {
+        "month": "2009-02",
+        "actual": 838.1,
+        "Model": 889.8,
+        "Naive": 947.7,
+        "Moving average": 912.3,
+        "low": 717.1,
+        "high": 1104.2
+      },
+      {
+        "month": "2009-03",
+        "actual": 912.7,
+        "Model": 922.5,
+        "Naive": 927.9,
+        "Moving average": 975.4,
+        "low": 752.2,
+        "high": 1131.2
+      },
+      {
+        "month": "2009-04",
+        "actual": 821.3,
+        "Model": 851.9,
+        "Naive": 883.2,
+        "Moving average": 932.2,
+        "low": 702.9,
+        "high": 1032.5
+      },
+      {
+        "month": "2009-05",
+        "actual": 753.6,
+        "Model": 813.4,
+        "Naive": 848.7,
+        "Moving average": 896.4,
+        "low": 679.0,
+        "high": 974.2
+      },
+      {
+        "month": "2009-06",
+        "actual": 606.6,
+        "Model": 715.1,
+        "Naive": 729.3,
+        "Moving average": 811.3,
+        "low": 604.1,
+        "high": 846.5
+      },
+      {
+        "month": "2009-07",
+        "actual": 459.9,
+        "Model": 579.0,
+        "Naive": 626.8,
+        "Moving average": 743.0,
+        "low": 489.5,
+        "high": 684.8
+      },
+      {
+        "month": "2009-08",
+        "actual": 490.3,
+        "Model": 309.0,
+        "Naive": 459.9,
+        "Moving average": 613.4,
+        "low": 251.9,
+        "high": 378.9
+      },
+      {
+        "month": "2009-09",
+        "actual": 710.5,
+        "Model": 705.1,
+        "Naive": 474.5,
+        "Moving average": 508.7,
+        "low": 561.0,
+        "high": 886.2
+      },
+      {
+        "month": "2009-10",
+        "actual": 851.5,
+        "Model": 796.9,
+        "Naive": 734.2,
+        "Moving average": 561.5,
+        "low": 634.4,
+        "high": 1001.1
+      },
+      {
+        "month": "2009-11",
+        "actual": 917.8,
+        "Model": 873.1,
+        "Naive": 824.0,
+        "Moving average": 669.7,
+        "low": 695.4,
+        "high": 1096.2
+      },
+      {
+        "month": "2009-12",
+        "actual": 1015.1,
+        "Model": 927.0,
+        "Naive": 948.4,
+        "Moving average": 844.7,
+        "low": 747.1,
+        "high": 1150.3
+      },
+      {
+        "month": "2010-01",
+        "actual": 1060.7,
+        "Model": 1043.9,
+        "Naive": 1015.1,
+        "Moving average": 938.3,
+        "low": 851.2,
+        "high": 1280.2
+      },
+      {
+        "month": "2010-02",
+        "actual": 924.6,
+        "Model": 912.0,
+        "Naive": 958.0,
+        "Moving average": 910.5,
+        "low": 752.5,
+        "high": 1105.4
+      },
+      {
+        "month": "2010-03",
+        "actual": 839.3,
+        "Model": 998.4,
+        "Naive": 1023.6,
+        "Moving average": 1033.1,
+        "low": 833.5,
+        "high": 1195.9
+      },
+      {
+        "month": "2010-04",
+        "actual": 739.6,
+        "Model": 782.3,
+        "Naive": 812.2,
+        "Moving average": 943.1,
+        "low": 657.6,
+        "high": 930.6
+      },
+      {
+        "month": "2010-05",
+        "actual": 814.9,
+        "Model": 739.1,
+        "Naive": 764.3,
+        "Moving average": 875.7,
+        "low": 621.9,
+        "high": 878.4
+      },
+      {
+        "month": "2010-06",
+        "actual": 698.1,
+        "Model": 735.6,
+        "Naive": 788.6,
+        "Moving average": 780.1,
+        "low": 619.6,
+        "high": 873.4
+      },
+      {
+        "month": "2010-07",
+        "actual": 536.5,
+        "Model": 619.1,
+        "Naive": 721.4,
+        "Moving average": 766.9,
+        "low": 521.9,
+        "high": 734.3
+      },
+      {
+        "month": "2010-08",
+        "actual": 434.7,
+        "Model": 524.5,
+        "Naive": 536.5,
+        "Moving average": 690.9,
+        "low": 442.6,
+        "high": 621.5
+      },
+      {
+        "month": "2010-09",
+        "actual": 687.2,
+        "Model": 493.3,
+        "Naive": 420.6,
+        "Moving average": 546.0,
+        "low": 414.7,
+        "high": 586.8
+      },
+      {
+        "month": "2010-10",
+        "actual": 865.6,
+        "Model": 795.6,
+        "Naive": 710.1,
+        "Moving average": 560.4,
+        "low": 661.2,
+        "high": 957.3
+      },
+      {
+        "month": "2010-11",
+        "actual": 862.2,
+        "Model": 853.9,
+        "Naive": 837.7,
+        "Moving average": 648.5,
+        "low": 711.7,
+        "high": 1024.5
+      }
+    ]
+  },
+  "daily": {
+    "validation": {
+      "Naive": {
+        "mae": 4.8832,
+        "rmse": 6.1914,
+        "mape": 24.4544,
+        "median_ape": 18.347,
+        "wape": 21.7824,
+        "r2": 0.4036
+      },
+      "Moving average": {
+        "mae": 4.3954,
+        "rmse": 5.7419,
+        "mape": 21.2307,
+        "median_ape": 16.2566,
+        "wape": 19.6068,
+        "r2": 0.4871
+      },
+      "Linear regression": {
+        "mae": 3.9966,
+        "rmse": 5.1312,
+        "mape": 21.1518,
+        "median_ape": 14.9579,
+        "wape": 17.8278,
+        "r2": 0.5904
+      },
+      "Random forest": {
+        "mae": 4.3919,
+        "rmse": 5.5453,
+        "mape": 21.0897,
+        "median_ape": 17.8484,
+        "wape": 19.5911,
+        "r2": 0.5216
+      },
+      "Gradient boosting": {
+        "mae": 4.1092,
+        "rmse": 5.2471,
+        "mape": 19.0418,
+        "median_ape": 17.2159,
+        "wape": 18.3298,
+        "r2": 0.5717
+      },
+      "XGBoost": {
+        "mae": 3.9353,
+        "rmse": 5.0805,
+        "mape": 18.5642,
+        "median_ape": 16.1546,
+        "wape": 17.5542,
+        "r2": 0.5984
+      }
+    },
+    "test": {
+      "Naive": {
+        "mae": 5.945,
+        "rmse": 8.0532,
+        "mape": 26.0068,
+        "median_ape": 17.5996,
+        "wape": 23.1109,
+        "r2": 0.0396
+      },
+      "Moving average": {
+        "mae": 5.2462,
+        "rmse": 6.7371,
+        "mape": 23.7331,
+        "median_ape": 16.2726,
+        "wape": 20.3943,
+        "r2": 0.3278
+      },
+      "Linear regression": {
+        "mae": 4.8568,
+        "rmse": 6.3585,
+        "mape": 22.9564,
+        "median_ape": 14.8727,
+        "wape": 18.8806,
+        "r2": 0.4013
+      },
+      "Random forest": {
+        "mae": 4.1392,
+        "rmse": 5.7408,
+        "mape": 17.8542,
+        "median_ape": 11.223,
+        "wape": 16.091,
+        "r2": 0.512
+      },
+      "Gradient boosting": {
+        "mae": 4.1975,
+        "rmse": 5.7397,
+        "mape": 18.5148,
+        "median_ape": 13.1445,
+        "wape": 16.3178,
+        "r2": 0.5121
+      },
+      "XGBoost": {
+        "mae": 4.2179,
+        "rmse": 5.7348,
+        "mape": 18.781,
+        "median_ape": 12.3761,
+        "wape": 16.3969,
+        "r2": 0.513
+      }
+    },
+    "test_days": 307,
+    "selected": "Linear regression"
+  }
+}

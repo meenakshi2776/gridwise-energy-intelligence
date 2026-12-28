@@ -1,0 +1,27 @@
+{
+  "selected": {
+    "seasonal": "Linear regression",
+    "recent": "Naive"
+  },
+  "selection_rule": "simplest model within 2% of the best validation MAE",
+  "features": [
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "recent_trend",
+    "recent_spread",
+    "last_year_level",
+    "last_year_step"
+  ],
+  "interval_log_halfwidth": {
+    "seasonal": 0.07415445395196453,
+    "recent": 0.08703128821202145
+  },
+  "training_rows": 7335,
+  "training_clients": 319,
+  "training_months": [
+    "2013-02",
+    "2014-12"
+  ],
+  "scikit_learn": "1.9.1"
+}

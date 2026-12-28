@@ -1,0 +1,23 @@
+name: Live check
+# Walks through the deployed app in a browser. Runs weekly, on request, and when this file changes.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1"
+  push:
+    branches: [main]
+    paths: [".github/workflows/live-check.yml"]
+jobs:
+  walk-through:
+    runs-on: ubuntu-latest
+    env:
+      APP_URL: https://gridwise-6tc5.onrender.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Wake the app
+        run: curl --retry 20 --retry-delay 10 --retry-all-errors -fsS "$APP_URL/_stcore/health"
+      - run: pip install playwright==1.63.0 pypdfium2 reportlab Pillow && playwright install --with-deps chromium
+      - run: python scripts/capture_screenshots.py "$APP_URL"

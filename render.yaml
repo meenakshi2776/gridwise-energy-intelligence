@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: gridwise
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    healthCheckPath: /_stcore/health
+    autoDeployTrigger: commit

@@ -1,0 +1,9 @@
+# Training, notebooks and tests
+-r requirements.txt
+xgboost==3.5.0
+matplotlib==3.11.2
+nbconvert==7.18.0
+ipykernel
+pytest==9.1.1
+pypdf
+ruff

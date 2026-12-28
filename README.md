@@ -153,7 +153,7 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-144 tests cover data handling, bill reading, tariffs, models, exports and every page of the app. See [docs/testing.md](docs/testing.md).
+145 tests cover data handling, bill reading, tariffs, models, exports and every page of the app. See [docs/testing.md](docs/testing.md).
 
 ## Deployment
 

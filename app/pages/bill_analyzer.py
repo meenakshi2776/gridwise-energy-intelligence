@@ -174,6 +174,25 @@ COLUMN_CONFIG = {
 }
 
 
+NEXT_STEPS = [
+    (1, "dashboard", "See your dashboard", "Daily average, totals and charts"),
+    (2, "comparison", "Compare your bills", "What changed between periods"),
+    (3, "prediction", "Estimate the next bill", "Expected units and cost"),
+    (4, "anomalies", "Check for unusual bills", "Periods that do not fit your pattern"),
+]
+
+
+def next_steps(count: int) -> None:
+    """Lead from the saved table to the pages that analyse it."""
+    st.subheader("Analyse your bills")
+    for column, (needed, page, label, detail) in zip(st.columns(len(NEXT_STEPS)), NEXT_STEPS):
+        ready = count >= needed
+        if column.button(label, key=f"next_{page}", type="primary" if page == "dashboard" else "secondary", disabled=not ready, width="stretch"):
+            st.switch_page(f"pages/{page}.py")
+        short = needed - count
+        column.caption(detail if ready else f"Add {short} more {'bill' if short == 1 else 'bills'} to use this")
+
+
 def saved_bills() -> None:
     bills = state.bills()
     st.subheader("Sample household bills" if state.is_sample() else "Your bills")
@@ -182,6 +201,8 @@ def saved_bills() -> None:
         return
     sample_notice()
     st.dataframe(bills[list(COLUMN_CONFIG)], hide_index=True, column_config=COLUMN_CONFIG, width="stretch")
+    next_steps(len(bills))
+    st.subheader("Keep a copy")
     left, right = st.columns(2)
     left.download_button("Download as CSV", exports.bills_csv(bills), "gridwise_bills.csv", "text/csv", width="stretch")
     if state.daily() is not None:

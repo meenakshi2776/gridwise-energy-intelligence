@@ -82,3 +82,17 @@ def test_tariff_feeds_the_prediction():
     app = open_page(app, "prediction")
     cost = next(m for m in app.metric if m.label == "Estimated bill")
     assert cost.value.startswith("₹")
+
+
+def test_saved_bills_lead_to_the_analysis():
+    from gridwise.data_processing.imports import read_csv
+    from gridwise.reporting.exports import TEMPLATE
+
+    app = start()
+    app.session_state["bills"] = read_csv(TEMPLATE.encode()).bills
+    app = open_page(app, "bill_analyzer")
+    assert not button(app, "Compare your bills").disabled
+    assert button(app, "Estimate the next bill").disabled
+    app = button(app, "See your dashboard").click().run()
+    assert not app.exception
+    assert app.title[0].value == "Consumption Dashboard"

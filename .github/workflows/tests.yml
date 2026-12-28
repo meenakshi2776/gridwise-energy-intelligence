@@ -17,3 +17,23 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
       - run: pytest
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: docker build -t gridwise .
+      - name: Start with the memory limit of the free host
+        run: |
+          docker run -d --name gridwise --memory 512m --memory-swap 512m -p 8501:8501 gridwise
+          curl --retry 30 --retry-delay 2 --retry-all-errors -fsS http://localhost:8501/_stcore/health
+      - run: pip install playwright==1.63.0 pypdfium2 reportlab Pillow && playwright install --with-deps chromium
+      - name: Walk through the app in a browser
+        run: python scripts/capture_screenshots.py http://localhost:8501
+      - name: Memory use and log
+        if: always()
+        run: |
+          docker stats --no-stream gridwise
+          docker logs gridwise | tail -30

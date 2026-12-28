@@ -20,4 +20,6 @@ The leakage tests alter future values and check that nothing earlier changes.
 
 `scripts/capture_screenshots.py` runs the app in a browser, from a photographed specimen bill through to the report, and saves the README screenshots. It fails if a page shows an error.
 
+On every push, GitHub Actions runs the suite, builds the container, starts it with 512 MB of memory and repeats that browser walk-through against it.
+
 Not covered: real bills from actual providers, and heavy simultaneous use.

@@ -155,7 +155,7 @@ pytest
 
 ## Deployment
 
-The app runs in Docker on Render's free plan. `render.yaml` describes the service and pushes to `main` deploy automatically. Steps, limits and the Streamlit Community Cloud alternative are in [docs/deployment.md](docs/deployment.md).
+The app is packaged with Docker for Render's free plan, and `render.yaml` describes the service. Steps, limits and the Streamlit Community Cloud alternative are in [docs/deployment.md](docs/deployment.md).
 
 ## Privacy
 

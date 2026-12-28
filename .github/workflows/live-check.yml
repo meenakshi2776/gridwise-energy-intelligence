@@ -38,6 +38,11 @@ jobs:
               start = time.time()
               page.goto(sys.argv[1], timeout=180_000)
               while time.time() - start < 180:
+                  wake = page.get_by_role("button", name="get this app back up")
+                  if wake.count():
+                      print("The app was asleep. Waking it.")
+                      wake.first.click()
+                      page.wait_for_timeout(5000)
                   for frame in page.frames:
                       if frame.get_by_text("Three ways to start").count():
                           print(f"Opened in {time.time() - start:.1f} s at {page.url}")

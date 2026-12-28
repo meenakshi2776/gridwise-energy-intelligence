@@ -4,9 +4,9 @@
 
 GridWise is a web app that helps households, students, shops and small offices make sense of their electricity bills. Upload a bill, type it in or import a CSV. GridWise shows how use is changing, estimates the next bill, points out unusual periods and suggests what to look at. It needs no smart meter and no account.
 
-**Live app: [gridwise-6tc5.onrender.com](https://gridwise-6tc5.onrender.com)**
+**Live app: [gridwise-energy-intelligence.streamlit.app](https://gridwise-energy-intelligence.streamlit.app/)**
 
-The free server sleeps when idle, so the first visit can take a minute or more to open.
+If it has been idle it may be asleep. Press the button on the page to wake it. A [backup copy](https://gridwise-6tc5.onrender.com) runs on Render.
 
 ![Home page](screenshots/home.png)
 
@@ -157,7 +157,7 @@ pytest
 
 ## Deployment
 
-The app runs in Docker on Render's free plan in Singapore, at https://gridwise-6tc5.onrender.com. A [live check](.github/workflows/live-check.yml) walks through it in a browser every week. Steps, limits and the Streamlit Community Cloud alternative are in [docs/deployment.md](docs/deployment.md).
+The main copy runs on Streamlit Community Cloud and a backup runs in Docker on Render, both on free plans. A [live check](.github/workflows/live-check.yml) walks through both in a browser every week. Steps and limits are in [docs/deployment.md](docs/deployment.md).
 
 ## Privacy
 

@@ -8,7 +8,7 @@
 | Is there a database or account? | No |
 | Are uploaded bills saved? | No. They are read in memory, including during text recognition |
 | Are connection numbers kept? | No. They are masked for display and left out of saved bills and downloads |
-| Who else handles the data? | The host, Render, runs the server and may keep access logs such as IP addresses |
+| Who else handles the data? | The hosts, Streamlit Community Cloud for the main copy and Render for the backup, run the servers and may keep access logs such as IP addresses |
 
 ## Measures
 

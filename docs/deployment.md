@@ -16,7 +16,13 @@ Sources, checked December 2026: [Render free tier](https://render.com/docs/free)
 
 ## Render
 
-`render.yaml` describes the service. In Render, choose **New > Blueprint** and select the repository. Pushes to `main` deploy automatically. The health check is `/_stcore/health`. No environment variables are needed.
+The app is live at https://gridwise-6tc5.onrender.com, deployed from the public repository as a Docker web service on the free plan.
+
+**Updating it:** open the service in the Render dashboard and choose **Manual Deploy > Deploy latest commit**. Pushes did not start a deploy when this was set up. Render needs its GitHub app connected to the repository for that.
+
+**Setting up another copy:** `render.yaml` describes the service. Choose **New > Blueprint** and select the repository. The health check is `/_stcore/health`. No environment variables are needed.
+
+**Checking it:** the *Live check* workflow on GitHub opens the public address in a clean browser, reads a photographed specimen bill, and visits every page. It runs weekly and on request.
 
 ## Streamlit Community Cloud
 
@@ -32,6 +38,7 @@ docker run --rm -p 8501:8501 gridwise
 ## Limits of the free plan
 
 - The first visit after a quiet spell takes a minute or more.
+- Streamlit needs a WebSocket connection. On a network that blocks those, the page stays on its loading outline.
 - The processor share is small, so reading a photo can be slow.
 - A restart ends open sessions. Nothing is stored on the server, so users should download data they want to keep.
 - Free hours are shared by all services in the Render workspace.

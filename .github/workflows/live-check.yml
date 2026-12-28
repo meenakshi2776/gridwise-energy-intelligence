@@ -21,3 +21,8 @@ jobs:
         run: curl --retry 20 --retry-delay 10 --retry-all-errors -fsS "$APP_URL/_stcore/health"
       - run: pip install playwright==1.63.0 pypdfium2 reportlab Pillow && playwright install --with-deps chromium
       - run: python scripts/capture_screenshots.py "$APP_URL"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-screenshots
+          path: screenshots/

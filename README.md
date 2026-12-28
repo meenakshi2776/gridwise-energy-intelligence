@@ -8,8 +8,8 @@ GridWise is a web app that helps households, students, shops and small offices m
 
 | | Link |
 |---|---|
-| **Main (Streamlit)** | https://gridwise-energy-intelligence.streamlit.app/ |
-| **Backup (Render)** | https://gridwise-6tc5.onrender.com/ |
+| **(Streamlit)** | https://gridwise-energy-intelligence.streamlit.app/ |
+| ** (Render)** | https://gridwise-6tc5.onrender.com/ |
 
 Both are free servers that sleep when idle. On Streamlit, press the button on the page to wake it. Render wakes by itself in about a minute.
 
